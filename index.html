@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitStudio Pro | GitHub README &amp; Portfolio Website Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            surface: '#111115',
+            card: '#18181f',
+            border: '#272732',
+            gold: {
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #272732; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f4e; }
+    .markdown-body h1 { font-size: 1.75rem; font-weight: 700; border-bottom: 1px solid #272732; padding-bottom: 0.4rem; margin-bottom: 0.75rem; color: #f4f4f5; }
+    .markdown-body h3 { font-size: 1.1rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem; color: #e4e4e7; }
+    .markdown-body p { color: #a1a1aa; line-height: 1.6; margin-bottom: 0.75rem; font-size: 0.925rem; }
+    .markdown-body ul { list-style-type: disc; padding-left: 1.5rem; color: #d4d4d8; margin-bottom: 1rem; font-size: 0.9rem; }
+    .markdown-body li { margin-bottom: 0.35rem; }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans min-h-screen flex flex-col selection:bg-gold-500 selection:text-black">
+
+  <!-- Top Navigation Bar -->
+  <header class="border-b border-border bg-surface/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-black font-bold font-mono text-base shadow-lg shadow-gold-500/15">
+            &lt;/&gt;
+          </div>
+          <div class="hidden sm:block">
+            <h1 class="font-bold text-sm tracking-tight text-white flex items-center gap-2">
+              GitStudio
+              <span class="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-gold-500/15 text-gold-400 border border-gold-500/30 font-semibold">Pro</span>
+            </h1>
+            <p class="text-[11px] text-zinc-400">README &amp; Portfolio Exporter</p>
+          </div>
+        </div>
+
+        <div class="flex items-center bg-obsidian p-1 rounded-lg border border-border">
+          <button id="modeReadmeBtn" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-card text-gold-400 border border-gold-500/30 transition flex items-center gap-1.5">
+            <span>📄</span> GitHub README
+          </button>
+          <button id="modePortfolioBtn" class="px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition flex items-center gap-1.5">
+            <span>🌐</span> Portfolio Site
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="copyBtn" class="px-3 py-1.5 text-xs font-semibold text-zinc-100 bg-card hover:bg-zinc-800 border border-border rounded-lg transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          <span id="copyBtnText">Copy Code</span>
+        </button>
+
+        <button id="downloadReadmeBtn" class="px-3.5 py-1.5 text-xs font-semibold text-zinc-900 bg-zinc-200 hover:bg-white rounded-lg transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          <span class="hidden md:inline">Download</span> README.md
+        </button>
+
+        <button id="downloadPortfolioBtn" class="px-4 py-1.5 text-xs font-bold text-black bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 rounded-lg transition shadow-lg shadow-gold-500/20 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          Download Portfolio (.html)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT PANEL -->
+    <section class="lg:col-span-5 space-y-4 overflow-y-auto lg:max-h-[calc(100vh-6.5rem)] pr-1">
+
+      <!-- 1. Theme Presets -->
+      <div class="bg-surface border border-border rounded-xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">1. Visual Theme Preset</h2>
+          <span id="activeThemeLabel" class="text-xs font-mono text-gold-400">Obsidian Gold</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-theme="gold" class="theme-btn p-2.5 rounded-lg border border-gold-500 bg-card text-left transition">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+              <span class="text-xs font-semibold text-white">Gold Dark</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Executive black &amp; gold</p>
+          </button>
+          <button type="button" data-theme="minimal" class="theme-btn p-2.5 rounded-lg border border-border bg-card hover:border-zinc-600 text-left transition">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-200"></span>
+              <span class="text-xs font-semibold text-white">Minimalist</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Clean monochrome</p>
+          </button>
+          <button type="button" data-theme="terminal" class="theme-btn p-2.5 rounded-lg border border-border bg-card hover:border-zinc-600 text-left transition">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-semibold text-white">Terminal</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Matrix green</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Profile Identity -->
+      <div class="bg-surface border border-border rounded-xl p-4 space-y-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">2. Identity &amp; Headline</h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">Full Name</label>
+            <input type="text" id="inputName" value="Guhan G" class="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">GitHub Username</label>
+            <input type="text" id="inputUsername" value="guhan-logic" class="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm font-mono text-gold-400 focus:outline-none focus:border-gold-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Headline / Role</label>
+          <input type="text" id="inputTagline" value="Data Science Postgraduate | Full-Stack Python &amp; AI Developer" class="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-gold-500" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Professional Bio</label>
+          <textarea id="inputBio" rows="2" class="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-gold-500">Building data-driven web applications, automated analytical workflows, and quantitative market tools.</textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">LinkedIn Slug</label>
+            <input type="text" id="inputLinkedin" value="guhan-g-a53272379" class="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">Contact Email</label>
+            <input type="email" id="inputEmail" value="guhan.dev@example.com" class="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-gold-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Featured Portfolio Projects -->
+      <div class="bg-surface border border-border rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">3. Featured Portfolio Projects</h2>
+          <button type="button" id="addProjectBtn" class="text-[11px] font-semibold text-gold-400 hover:text-gold-300 bg-gold-500/10 border border-gold-500/30 px-2.5 py-1 rounded-md transition">
+            + Add Project
+          </button>
+        </div>
+        <div id="projectsEditorList" class="space-y-3"></div>
+      </div>
+
+      <!-- 4. Tech Stack Selector -->
+      <div class="bg-surface border border-border rounded-xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">4. Tech Stack &amp; Skills</h2>
+          <span id="techCount" class="text-xs font-mono text-zinc-400">7 selected</span>
+        </div>
+        <div id="techGrid" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- 5. GitHub Stats Widgets -->
+      <div class="bg-surface border border-border rounded-xl p-4 space-y-2.5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">5. Live GitHub Analytics</h2>
+        <label class="flex items-center justify-between p-2 rounded-lg bg-card border border-border cursor-pointer">
+          <span class="text-xs text-zinc-200">GitHub Stats Card</span>
+          <input type="checkbox" id="toggleStats" checked class="w-4 h-4 accent-gold-500" />
+        </label>
+        <label class="flex items-center justify-between p-2 rounded-lg bg-card border border-border cursor-pointer">
+          <span class="text-xs text-zinc-200">Top Languages Card</span>
+          <input type="checkbox" id="toggleLangs" checked class="w-4 h-4 accent-gold-500" />
+        </label>
+        <label class="flex items-center justify-between p-2 rounded-lg bg-card border border-border cursor-pointer">
+          <span class="text-xs text-zinc-200">Contribution Streak Card</span>
+          <input type="checkbox" id="toggleStreak" checked class="w-4 h-4 accent-gold-500" />
+        </label>
+      </div>
+
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <section class="lg:col-span-7 flex flex-col bg-surface border border-border rounded-xl overflow-hidden lg:max-h-[calc(100vh-6.5rem)]">
+      <div class="border-b border-border px-4 py-2.5 bg-card/80 flex items-center justify-between">
+        <div class="flex items-center gap-1 bg-obsidian p-1 rounded-lg border border-border">
+          <button id="tabVisual" class="px-3 py-1 rounded-md text-xs font-semibold bg-card text-white shadow transition">
+            Live Visual Preview
+          </button>
+          <button id="tabSource" class="px-3 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition">
+            Export Source Code
+          </button>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-mono text-zinc-400">
+          <span id="previewBadgeLabel" class="px-2 py-0.5 rounded bg-gold-500/10 text-gold-400 border border-gold-500/20 text-[11px]">README.md View</span>
+        </div>
+      </div>
+
+      <div id="readmeVisualPane" class="p-6 overflow-y-auto flex-1 bg-[#0d1117] markdown-body"></div>
+
+      <div id="portfolioVisualPane" class="hidden flex-1 bg-black relative">
+        <iframe id="portfolioIframe" class="w-full h-full border-0" title="Live Portfolio Preview"></iframe>
+      </div>
+
+      <div id="sourceCodePane" class="hidden flex-1 overflow-y-auto bg-obsidian p-4">
+        <pre id="rawCodeOutput" class="font-mono text-xs text-zinc-300 whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const TECH_OPTIONS = [
+      { id: 'python', label: 'Python', badge: 'Python', color: '3776AB', logo: 'python', logoColor: 'white', default: true },
+      { id: 'sql', label: 'SQL', badge: 'SQL', color: '4479A1', logo: 'postgresql', logoColor: 'white', default: true },
+      { id: 'javascript', label: 'JavaScript', badge: 'JavaScript', color: 'F7DF1E', logo: 'javascript', logoColor: 'black', default: true },
+      { id: 'html5', label: 'HTML5', badge: 'HTML5', color: 'E34F26', logo: 'html5', logoColor: 'white', default: true },
+      { id: 'css3', label: 'CSS3', badge: 'CSS3', color: '1572B6', logo: 'css3', logoColor: 'white', default: true },
+      { id: 'tailwind', label: 'Tailwind CSS', badge: 'Tailwind_CSS', color: '38B2AC', logo: 'tailwind-css', logoColor: 'white', default: true },
+      { id: 'git', label: 'Git', badge: 'Git', color: 'F05032', logo: 'git', logoColor: 'white', default: true },
+      { id: 'pandas', label: 'Pandas', badge: 'Pandas', color: '150458', logo: 'pandas', logoColor: 'white', default: false },
+      { id: 'scikitlearn', label: 'Scikit-Learn', badge: 'Scikit--Learn', color: 'F7931E', logo: 'scikit-learn', logoColor: 'white', default: false },
+      { id: 'opencv', label: 'OpenCV', badge: 'OpenCV', color: '5C3EE8', logo: 'opencv', logoColor: 'white', default: false },
+      { id: 'powerbi', label: 'Power BI', badge: 'Power_BI', color: 'F2C811', logo: 'powerbi', logoColor: 'black', default: false },
+      { id: 'tradingview', label: 'Pine Script', badge: 'Pine_Script', color: '131722', logo: 'tradingview', logoColor: 'white', default: false }
+    ];
+
+    const THEMES = {
+      gold: {
+        name: 'Obsidian Gold',
+        accentHex: 'EAB308',
+        bgHex: '0D1117',
+        titleColor: 'FACC15',
+        iconColor: 'EAB308',
+        textColor: 'E4E4E7',
+        borderColor: '3F3F46',
+        streakTheme: 'dark',
+        siteBg: '#09090b',
+        siteCard: '#141419',
+        siteAccent: '#eab308',
+        siteAccentText: '#000000',
+        siteHighlight: '#facc15'
+      },
+      minimal: {
+        name: 'Minimalist Dark',
+        accentHex: 'FFFFFF',
+        bgHex: '0D1117',
+        titleColor: 'FFFFFF',
+        iconColor: 'A1A1AA',
+        textColor: 'D4D4D8',
+        borderColor: '30363D',
+        streakTheme: 'dark',
+        siteBg: '#0a0a0a',
+        siteCard: '#171717',
+        siteAccent: '#ffffff',
+        siteAccentText: '#000000',
+        siteHighlight: '#e5e5e5'
+      },
+      terminal: {
+        name: 'Terminal Green',
+        accentHex: '10B981',
+        bgHex: '050A07',
+        titleColor: '34D399',
+        iconColor: '10B981',
+        textColor: 'A7F3D0',
+        borderColor: '065F46',
+        streakTheme: 'radical',
+        siteBg: '#030806',
+        siteCard: '#0a1612',
+        siteAccent: '#10b981',
+        siteAccentText: '#000000',
+        siteHighlight: '#34d399'
+      }
+    };
+
+    let state = {
+      mode: 'readme',
+      view: 'visual',
+      theme: 'gold',
+      selectedTech: new Set(TECH_OPTIONS.filter(t => t.default).map(t => t.id)),
+      projects: [
+        {
+          title: 'GitHub Username Generator',
+          desc: 'Interactive developer handle studio with smart suffixes, simulated availability checks, and instant copy.',
+          tech: 'HTML5, Tailwind CSS, JavaScript',
+          liveUrl: 'https://guhan-logic.github.io/github-username-generator/'
+        },
+        {
+          title: 'Automatic MCQ Grading System (OMR)',
+          desc: 'Computer vision pipeline using OpenCV and Python to detect bubble sheets and compute automated test scores.',
+          tech: 'Python, OpenCV, NumPy',
+          liveUrl: 'https://github.com/guhan-logic'
+        }
+      ]
+    };
+
+    const els = {
+      name: document.getElementById('inputName'),
+      username: document.getElementById('inputUsername'),
+      tagline: document.getElementById('inputTagline'),
+      bio: document.getElementById('inputBio'),
+      linkedin: document.getElementById('inputLinkedin'),
+      email: document.getElementById('inputEmail'),
+      toggleStats: document.getElementById('toggleStats'),
+      toggleLangs: document.getElementById('toggleLangs'),
+      toggleStreak: document.getElementById('toggleStreak'),
+      projectsEditorList: document.getElementById('projectsEditorList'),
+      techGrid: document.getElementById('techGrid'),
+      techCount: document.getElementById('techCount'),
+      readmeVisualPane: document.getElementById('readmeVisualPane'),
+      portfolioVisualPane: document.getElementById('portfolioVisualPane'),
+      portfolioIframe: document.getElementById('portfolioIframe'),
+      sourceCodePane: document.getElementById('sourceCodePane'),
+      rawCodeOutput: document.getElementById('rawCodeOutput'),
+      activeThemeLabel: document.getElementById('activeThemeLabel'),
+      previewBadgeLabel: document.getElementById('previewBadgeLabel')
+    };
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderProjectsEditor() {
+      els.projectsEditorList.innerHTML = '';
+      state.projects.forEach((proj, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-lg bg-card border border-border space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" data-idx="${idx}" data-field="title" value="${escapeHtml(proj.title)}" placeholder="Project Title" class="proj-input flex-1 bg-obsidian border border-border rounded px-2.5 py-1 text-xs font-semibold text-white focus:outline-none focus:border-gold-500" />
+            <button type="button" data-idx="${idx}" class="remove-proj-btn text-zinc-500 hover:text-red-400 text-xs px-1.5">✕</button>
+          </div>
+          <input type="text" data-idx="${idx}" data-field="desc" value="${escapeHtml(proj.desc)}" placeholder="Short project impact summary" class="proj-input w-full bg-obsidian border border-border rounded px-2.5 py-1 text-xs text-zinc-300 focus:outline-none focus:border-gold-500" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" data-idx="${idx}" data-field="tech" value="${escapeHtml(proj.tech)}" placeholder="Tech stack" class="proj-input bg-obsidian border border-border rounded px-2.5 py-1 text-[11px] font-mono text-gold-400 focus:outline-none focus:border-gold-500" />
+            <input type="text" data-idx="${idx}" data-field="liveUrl" value="${escapeHtml(proj.liveUrl)}" placeholder="Live / Repo URL" class="proj-input bg-obsidian border border-border rounded px-2.5 py-1 text-[11px] font-mono text-zinc-400 focus:outline-none focus:border-gold-500" />
+          </div>
+        `;
+        els.projectsEditorList.appendChild(card);
+      });
+
+      document.querySelectorAll('.proj-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          state.projects[i][field] = e.target.value;
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('.remove-proj-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const i = Number(e.target.dataset.idx);
+          state.projects.splice(i, 1);
+          renderProjectsEditor();
+          updateAll();
+        });
+      });
+    }
+
+    document.getElementById('addProjectBtn').addEventListener('click', () => {
+      state.projects.push({
+        title: 'New Interactive Project',
+        desc: 'Describe what this project solves and its key interactive features.',
+        tech: 'Python, SQL, JavaScript',
+        liveUrl: `https://github.com/${els.username.value.trim() || 'username'}`
+      });
+      renderProjectsEditor();
+      updateAll();
+    });
+
+    function renderTechPills() {
+      els.techGrid.innerHTML = '';
+      TECH_OPTIONS.forEach(tech => {
+        const isSelected = state.selectedTech.has(tech.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-2.5 py-1 rounded-md text-xs font-medium border transition flex items-center gap-1 ${
+          isSelected
+            ? 'bg-gold-500/15 border-gold-500/60 text-gold-400'
+            : 'bg-card border-border text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+        }`;
+        btn.innerHTML = `<span>${isSelected ? '✓' : '+'}</span><span>${tech.label}</span>`;
+        btn.onclick = () => {
+          if (state.selectedTech.has(tech.id)) state.selectedTech.delete(tech.id);
+          else state.selectedTech.add(tech.id);
+          renderTechPills();
+          updateAll();
+        };
+        els.techGrid.appendChild(btn);
+      });
+      els.techCount.textContent = `${state.selectedTech.size} selected`;
+    }
+
+    function generateReadmeMarkdown() {
+      const t = THEMES[state.theme];
+      const name = els.name.value.trim() || 'Developer';
+      const user = els.username.value.trim() || 'username';
+      const tagline = els.tagline.value.trim();
+      const bio = els.bio.value.trim();
+      const linkedin = els.linkedin.value.trim();
+      const email = els.email.value.trim();
+
+      let md = `<div align="center">\n\n# Hi, I'm ${name} 👋\n\n`;
+      if (tagline) md += `### ${tagline}\n\n`;
+
+      const socials = [];
+      if (linkedin) socials.push(`[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/${linkedin})`);
+      socials.push(`[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/${user})`);
+      if (email) socials.push(`[![Email](https://img.shields.io/badge/Email-${t.accentHex}?style=for-the-badge&logo=gmail&logoColor=black)](mailto:${email})`);
+      md += `${socials.join(' ')}\n\n</div>\n\n---\n\n`;
+
+      if (bio) md += `### About Me\n\n${bio}\n\n`;
+
+      if (state.projects.length > 0) {
+        md += `### Featured Projects\n\n`;
+        state.projects.forEach(p => {
+          md += `- **[${p.title}](${p.liveUrl})** — ${p.desc} *(${p.tech})*\n`;
+        });
+        md += `\n`;
+      }
+
+      if (state.selectedTech.size > 0) {
+        md += `### Tech Stack\n\n`;
+        const badges = TECH_OPTIONS
+          .filter(item => state.selectedTech.has(item.id))
+          .map(item => `![${item.label}](https://img.shields.io/badge/${item.badge}-${item.color}?style=for-the-badge&logo=${item.logo}&logoColor=${item.logoColor})`);
+        md += `${badges.join(' ')}\n\n`;
+      }
+
+      const showStats = els.toggleStats.checked;
+      const showLangs = els.toggleLangs.checked;
+      const showStreak = els.toggleStreak.checked;
+
+      if (showStats || showLangs || showStreak) {
+        md += `### GitHub Analytics\n\n<div align="center">\n\n`;
+        if (showStats) md += `<img src="https://github-readme-stats.vercel.app/api?username=${user}&show_icons=true&bg_color=${t.bgHex}&title_color=${t.titleColor}&icon_color=${t.iconColor}&text_color=${t.textColor}&border_color=${t.borderColor}" height="165" />\n`;
+        if (showLangs) md += `<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&layout=compact&bg_color=${t.bgHex}&title_color=${t.titleColor}&text_color=${t.textColor}&border_color=${t.borderColor}" height="165" />\n`;
+        if (showStreak) md += `\n<img src="https://streak-stats.demolab.com?user=${user}&theme=${t.streakTheme}&background=${t.bgHex}&border=${t.borderColor}&ring=${t.accentHex}&fire=${t.accentHex}&currStreakLabel=${t.titleColor}" />\n`;
+        md += `\n</div>\n`;
+      }
+
+      return md.trim();
+    }
+
+    function generatePortfolioHtml() {
+      const t = THEMES[state.theme];
+      const name = escapeHtml(els.name.value.trim() || 'Developer');
+      const user = escapeHtml(els.username.value.trim() || 'username');
+      const tagline = escapeHtml(els.tagline.value.trim());
+      const bio = escapeHtml(els.bio.value.trim());
+      const linkedin = escapeHtml(els.linkedin.value.trim());
+      const email = escapeHtml(els.email.value.trim());
+
+      const selectedSkills = TECH_OPTIONS.filter(item => state.selectedTech.has(item.id));
+      const skillsHtml = selectedSkills.map(s =>
+        `<span style="background:${t.siteCard};border:1px solid #272732;color:${t.siteHighlight};padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;">${escapeHtml(s.label)}</span>`
+      ).join('');
+
+      const projectsHtml = state.projects.map(p => `
+        <div style="background:${t.siteCard};border:1px solid #272732;border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3 style="font-size:18px;font-weight:700;color:#ffffff;margin:0;">${escapeHtml(p.title)}</h3>
+              <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener" style="color:${t.siteHighlight};font-size:13px;font-weight:600;text-decoration:none;">View Live &rarr;</a>
+            </div>
+            <p style="color:#a1a1aa;font-size:14px;line-height:1.6;margin:0 0 16px 0;">${escapeHtml(p.desc)}</p>
+          </div>
+          <div style="font-family:monospace;font-size:12px;color:${t.siteHighlight};opacity:0.9;">${escapeHtml(p.tech)}</div>
+        </div>
+      `).join('');
+
+      const showStats = els.toggleStats.checked;
+      const showLangs = els.toggleLangs.checked;
+      let statsHtml = '';
+      if (showStats || showLangs) {
+        statsHtml = `
+        <section style="max-width:960px;margin:0 auto;padding:40px 24px;">
+          <h2 style="font-size:22px;font-weight:700;color:#ffffff;margin-bottom:20px;">GitHub Activity</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
+            ${showStats ? `<img src="https://github-readme-stats.vercel.app/api?username=${encodeURIComponent(user)}&show_icons=true&bg_color=${t.bgHex}&title_color=${t.titleColor}&icon_color=${t.iconColor}&text_color=${t.textColor}&border_color=${t.borderColor}" alt="GitHub Stats" style="max-width:100%;border-radius:10px;" />` : ''}
+            ${showLangs ? `<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=${encodeURIComponent(user)}&layout=compact&bg_color=${t.bgHex}&title_color=${t.titleColor}&text_color=${t.textColor}&border_color=${t.borderColor}" alt="Top Languages" style="max-width:100%;border-radius:10px;" />` : ''}
+          </div>
+        </section>`;
+      }
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${name} | Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body style="margin:0;background:${t.siteBg};color:#f4f4f5;font-family:'Inter',system-ui,sans-serif;">
+  <nav style="max-width:960px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f1f27;">
+    <span style="font-weight:800;font-size:18px;letter-spacing:-0.02em;color:${t.siteHighlight};">${name}</span>
+    <div style="display:flex;gap:18px;font-size:14px;">
+      <a href="#projects" style="color:#d4d4d8;text-decoration:none;">Projects</a>
+      <a href="#skills" style="color:#d4d4d8;text-decoration:none;">Skills</a>
+      <a href="https://github.com/${user}" target="_blank" rel="noopener" style="color:${t.siteHighlight};text-decoration:none;font-weight:600;">GitHub</a>
+    </div>
+  </nav>
+
+  <header style="max-width:960px;margin:0 auto;padding:72px 24px 56px 24px;">
+    <p style="color:${t.siteHighlight};font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;margin:0 0 12px 0;">Portfolio &amp; Engineering</p>
+    <h1 style="font-size:44px;font-weight:800;line-height:1.15;margin:0 0 16px 0;color:#ffffff;">Hi, I'm ${name}.</h1>
+    <p style="font-size:20px;font-weight:600;color:#d4d4d8;margin:0 0 16px 0;">${tagline}</p>
+    <p style="font-size:16px;line-height:1.7;color:#a1a1aa;max-width:660px;margin:0 0 32px 0;">${bio}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <a href="https://github.com/${user}" target="_blank" rel="noopener" style="background:${t.siteAccent};color:${t.siteAccentText};padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;">Explore GitHub</a>
+      ${linkedin ? `<a href="https://linkedin.com/in/${linkedin}" target="_blank" rel="noopener" style="background:${t.siteCard};color:#ffffff;border:1px solid #272732;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;">LinkedIn Profile</a>` : ''}
+      ${email ? `<a href="mailto:${email}" style="background:${t.siteCard};color:#ffffff;border:1px solid #272732;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;">Contact Me</a>` : ''}
+    </div>
+  </header>
+
+  <section id="projects" style="max-width:960px;margin:0 auto;padding:40px 24px;">
+    <h2 style="font-size:22px;font-weight:700;color:#ffffff;margin-bottom:20px;">Featured Projects</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+      ${projectsHtml}
+    </div>
+  </section>
+
+  <section id="skills" style="max-width:960px;margin:0 auto;padding:40px 24px;">
+    <h2 style="font-size:22px;font-weight:700;color:#ffffff;margin-bottom:20px;">Technical Stack</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      ${skillsHtml}
+    </div>
+  </section>
+
+  ${statsHtml}
+
+  <footer style="max-width:960px;margin:40px auto 0 auto;padding:28px 24px;border-top:1px solid #1f1f27;text-align:center;color:#71717a;font-size:13px;">
+    &copy; ${new Date().getFullYear()} ${name}. Built with GitStudio.
+  </footer>
+</body>
+</html>`;
+    }
+
+    function renderReadmePreview() {
+      const t = THEMES[state.theme];
+      const name = escapeHtml(els.name.value.trim() || 'Developer');
+      const user = encodeURIComponent(els.username.value.trim() || 'username');
+      const tagline = escapeHtml(els.tagline.value.trim());
+      const bio = escapeHtml(els.bio.value.trim());
+      const linkedin = els.linkedin.value.trim();
+      const email = els.email.value.trim();
+
+      let html = `<div class="text-center pb-4 border-b border-zinc-800"><h1>Hi, I'm ${name} 👋</h1>`;
+      if (tagline) html += `<p class="text-base font-medium text-zinc-200 mt-1">${tagline}</p>`;
+      html += `<div class="flex flex-wrap justify-center gap-2 mt-3">`;
+      if (linkedin) html += `<img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />`;
+      html += `<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />`;
+      if (email) html += `<img src="https://img.shields.io/badge/Email-${t.accentHex}?style=for-the-badge&logo=gmail&logoColor=black" />`;
+      html += `</div></div>`;
+
+      if (bio) html += `<h3>About Me</h3><p>${bio}</p>`;
+
+      if (state.projects.length > 0) {
+        html += `<h3>Featured Projects</h3><ul>`;
+        state.projects.forEach(p => {
+          html += `<li><strong class="text-gold-400">${escapeHtml(p.title)}</strong> — ${escapeHtml(p.desc)} <span class="text-xs font-mono text-zinc-400">(${escapeHtml(p.tech)})</span></li>`;
+        });
+        html += `</ul>`;
+      }
+
+      if (state.selectedTech.size > 0) {
+        html += `<h3>Tech Stack</h3><div class="flex flex-wrap gap-1.5 my-2">`;
+        TECH_OPTIONS.filter(item => state.selectedTech.has(item.id)).forEach(item => {
+          html += `<img src="https://img.shields.io/badge/${item.badge}-${item.color}?style=for-the-badge&logo=${item.logo}&logoColor=${item.logoColor}" />`;
+        });
+        html += `</div>`;
+      }
+
+      const showStats = els.toggleStats.checked;
+      const showLangs = els.toggleLangs.checked;
+      const showStreak = els.toggleStreak.checked;
+      if (showStats || showLangs || showStreak) {
+        html += `<h3>GitHub Analytics</h3><div class="flex flex-wrap justify-center gap-3 mt-3">`;
+        if (showStats) html += `<img src="https://github-readme-stats.vercel.app/api?username=${user}&show_icons=true&bg_color=${t.bgHex}&title_color=${t.titleColor}&icon_color=${t.iconColor}&text_color=${t.textColor}&border_color=${t.borderColor}" class="rounded max-h-40" />`;
+        if (showLangs) html += `<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&layout=compact&bg_color=${t.bgHex}&title_color=${t.titleColor}&text_color=${t.textColor}&border_color=${t.borderColor}" class="rounded max-h-40" />`;
+        html += `</div>`;
+        if (showStreak) html += `<div class="flex justify-center mt-3"><img src="https://streak-stats.demolab.com?user=${user}&theme=${t.streakTheme}&background=${t.bgHex}&border=${t.borderColor}&ring=${t.accentHex}&fire=${t.accentHex}&currStreakLabel=${t.titleColor}" class="rounded max-w-full" /></div>`;
+      }
+
+      els.readmeVisualPane.innerHTML = html;
+    }
+
+    function syncPanes() {
+      els.readmeVisualPane.classList.add('hidden');
+      els.portfolioVisualPane.classList.add('hidden');
+      els.sourceCodePane.classList.add('hidden');
+
+      if (state.view === 'source') {
+        els.sourceCodePane.classList.remove('hidden');
+      } else if (state.mode === 'readme') {
+        els.readmeVisualPane.classList.remove('hidden');
+      } else {
+        els.portfolioVisualPane.classList.remove('hidden');
+      }
+    }
+
+    function updateAll() {
+      const md = generateReadmeMarkdown();
+      const portfolioHtml = generatePortfolioHtml();
+
+      renderReadmePreview();
+      els.portfolioIframe.srcdoc = portfolioHtml;
+
+      if (state.mode === 'readme') {
+        els.rawCodeOutput.textContent = md;
+        els.previewBadgeLabel.textContent = 'README.md View';
+      } else {
+        els.rawCodeOutput.textContent = portfolioHtml;
+        els.previewBadgeLabel.textContent = 'Portfolio index.html View';
+      }
+
+      syncPanes();
+    }
+
+    const modeReadmeBtn = document.getElementById('modeReadmeBtn');
+    const modePortfolioBtn = document.getElementById('modePortfolioBtn');
+
+    modeReadmeBtn.addEventListener('click', () => {
+      state.mode = 'readme';
+      modeReadmeBtn.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-card text-gold-400 border border-gold-500/30 transition flex items-center gap-1.5';
+      modePortfolioBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition flex items-center gap-1.5';
+      updateAll();
+    });
+
+    modePortfolioBtn.addEventListener('click', () => {
+      state.mode = 'portfolio';
+      modePortfolioBtn.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-card text-gold-400 border border-gold-500/30 transition flex items-center gap-1.5';
+      modeReadmeBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition flex items-center gap-1.5';
+      updateAll();
+    });
+
+    const tabVisual = document.getElementById('tabVisual');
+    const tabSource = document.getElementById('tabSource');
+
+    tabVisual.addEventListener('click', () => {
+      state.view = 'visual';
+      tabVisual.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-card text-white shadow transition';
+      tabSource.className = 'px-3 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition';
+      syncPanes();
+    });
+
+    tabSource.addEventListener('click', () => {
+      state.view = 'source';
+      tabSource.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-card text-white shadow transition';
+      tabVisual.className = 'px-3 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition';
+      syncPanes();
+    });
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-btn').forEach(b => {
+          b.classList.remove('border-gold-500');
+          b.classList.add('border-border');
+        });
+        btn.classList.remove('border-border');
+        btn.classList.add('border-gold-500');
+        state.theme = btn.dataset.theme;
+        els.activeThemeLabel.textContent = THEMES[state.theme].name;
+        updateAll();
+      });
+    });
+
+    [els.name, els.username, els.tagline, els.bio, els.linkedin, els.email].forEach(inp =>
+      inp.addEventListener('input', updateAll)
+    );
+    [els.toggleStats, els.toggleLangs, els.toggleStreak].forEach(chk =>
+      chk.addEventListener('change', updateAll)
+    );
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = state.mode === 'readme' ? generateReadmeMarkdown() : generatePortfolioHtml();
+      await navigator.clipboard.writeText(text);
+      const label = document.getElementById('copyBtnText');
+      label.textContent = 'Copied!';
+      setTimeout(() => (label.textContent = 'Copy Code'), 2000);
+    });
+
+    document.getElementById('downloadReadmeBtn').addEventListener('click', () => {
+      downloadFile(generateReadmeMarkdown(), 'README.md', 'text/markdown;charset=utf-8');
+    });
+
+    document.getElementById('downloadPortfolioBtn').addEventListener('click', () => {
+      downloadFile(generatePortfolioHtml(), 'index.html', 'text/html;charset=utf-8');
+    });
+
+    renderProjectsEditor();
+    renderTechPills();
+    updateAll();
+  </script>
+</body>
+</html>
