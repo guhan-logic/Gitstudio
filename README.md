@@ -10,7 +10,7 @@ An interactive, zero-dependency web studio that lets developers visually design,
 - **One-Click Export:** Copy raw code to the clipboard or download `README.md` and `index.html` directly.
 
 ## Live Demo
-👉 **[Launch GitStudio Pro](https://guhan-logic.github.io/gitstudio/)**
+👉 **[Launch GitStudio Pro](https://guhan-logic.github.io/Gitstudio/)**
 
 ## Tech Stack
 - **HTML5 & Tailwind CSS** (Responsive dark-mode UI)
